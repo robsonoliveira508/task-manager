@@ -1,25 +1,12 @@
 import AddTask from './components/AddTask';
 import Tasks from './components/Tasks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { v4 } from 'uuid';
 
 function App() {
-  const [tasks, setTasks] = useState([
-    {id: 1,
-    title: 'Estudar React',
-    description: "Aprender os conceitos básicos de React e como criar componentes.",
-    isCompleted: false,},
-
-    {id: 2,
-    title: 'Fazer compras',
-    description: "Comprar mantimentos para a semana no supermercado.",
-    isCompleted: true,},
-
-    {id: 3,
-    title: 'Exercitar-se',
-    description: "Fazer uma caminhada de 30 minutos no parque.",
-    isCompleted: false,}
-  ]);
+  const [tasks, setTasks] = useState(
+    JSON.parse(localStorage.getItem("tasks")) || []
+  );
 
   function onTaskClick(taskID) {
     const newTasks = tasks.map((task) => {
@@ -32,6 +19,8 @@ function App() {
 
         return task;
     });
+
+
 
     setTasks(newTasks);
   }
@@ -52,6 +41,22 @@ function App() {
     setTasks([...tasks, newTask]);
   }
 
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  useEffect(() => {
+    const fetchTasks = async () => {    //Chamar API
+    const response = await fetch('htttps://jsonplaceholder.typicode.com/todos?_limit=10', {
+      method: 'GET',
+    });
+    const data = await response.json();
+    setTasks(data);
+  }
+
+    fetchTasks();
+}, []);
+
   return (
     <div className='w-screen h-screen bg-slate-500 flex justify-center p-6'>
       <div className='w-[500px] space-y-4'>
@@ -59,7 +64,7 @@ function App() {
         <AddTask onAddTask={onAddTask} />
         <Tasks tasks={tasks} 
         onTaskClick={onTaskClick} 
-        onDeleteTask={onDeleteTask} />
+        onDeleteTask={onDeleteTask} /> 
       </div>
     </div>
   );

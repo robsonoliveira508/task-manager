@@ -1,4 +1,4 @@
-import { ChevronRightIcon, DeleteIcon, Trash } from "lucide-react";
+import { ChevronRightIcon, Trash } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 function Tasks({ tasks, onTaskClick, onDeleteTask }) {
